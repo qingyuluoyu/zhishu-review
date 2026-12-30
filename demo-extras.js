@@ -1,3 +1,10 @@
+const reviewCases = [
+  { id: 'office-review', name: '行政协作助手', role: '会议纪要与交付协作', skills: ['会议纪要', '行动项提取'], tools: ['纪要预览'], description: '把交付例会的讨论整理成决议和行动项。遇到负责人或截止日期不清楚的事项，单独列为待确认。进入演示工作台后，可在产物工作区预览《交付例会纪要》。' },
+  { id: 'xiaoshu', name: '小数 · 数据分析师', role: '服务工单分析', skills: ['数据预览', '字段说明'], tools: ['只读表预览'], description: '从服务工单样例中查看各区域的已关闭工单，核对字段定义和数据口径。进入演示工作台后，可在数据源页预览 orders 表。' },
+  { id: 'market-intel', name: '市场情报员', role: '行业观察与证据整理', skills: ['主题归档', '证据查看'], tools: ['主题工作台'], description: '把质检巡检试点归入工业自动化主题，记录资料摘要、采集时间和证据。可在工作台内打开示例主题查看观察记录。' },
+  { id: 'service-review', name: '客户运营助手', role: '反馈归纳与复核', skills: ['工单归类', '待办整理'], tools: ['示例工单连接器'], description: '归纳服务工单并整理需要人工复核的后续事项。连接器测试使用本地预置工单。' },
+]
+
 const reviewArtifactRows = [
   { artifact_id: 'review-minutes', name: '交付例会纪要.md', content: '# 交付例会纪要（示例）\n\n本周重点：完成服务工单复核和交付验收。\n\n| 行动事项 | 负责人 | 截止时间 |\n| --- | --- | --- |\n| 汇总未结工单 | 周宁 | 周三 |\n| 核对交付清单 | 陈岚 | 周五 |\n\n以上内容为演示记录。', type: 'text/markdown' },
   { artifact_id: 'review-orders-csv', name: '服务工单汇总.csv', content: '区域,服务类型,关闭工单数\n华东,交付,12\n华南,支持,9\n华北,质检,11\n华东,支持,14\n', type: 'text/csv' },
@@ -63,6 +70,11 @@ function demoExtras(url, method, body, state) {
   const clean = value => str(value, 160)
   const hasText = (value, filter) => String(value || '').toLowerCase().includes(String(filter || '').toLowerCase())
   const remove = (items, row) => { items.splice(items.indexOf(row), 1); return ok({ success: true }, true) }
+  if (area === 'public' && section === 'employees' && get) {
+    if (!key) return ok(reviewCases)
+    const row = catalogItem(reviewCases, key)
+    return row ? ok(row) : no(404, '此案例不存在。')
+  }
   if (area === 'admin' && section === 'skills' && action === 'content') {
     const row = catalogItem(state.catalog.skills, key)
     if (!row) return no(404, '技能不存在。')
@@ -222,6 +234,7 @@ function demoExtras(url, method, body, state) {
   }
   if (area === 'connectors') {
     if (!section && get) return ok({ items: [reviewConnector] })
+    if (section === reviewConnector.id && key === 'oauth-app' && get) return ok({ oauth_enabled: false, configured: false })
     if (section === reviewConnector.id && key === 'tools' && !action && get) return ok({ tools: [reviewTool], count: 1 })
     if (section === reviewConnector.id && key === 'tools' && action === reviewTool.name && target === 'test' && post) {
       return ok({ result: { content: [{ type: 'text', text: JSON.stringify(sampleRows, null, 2) }], isError: false }, duration_ms: 8 })

@@ -1,58 +1,14 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="智枢数据分析评审版，在浏览器内导入、筛选、统计与导出 CSV。">
-  <title>智枢 · 数据分析评审版</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'self'; object-src 'none'">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniEmployee · 企业级数字员工平台</title>
+  <script type="module" crossorigin src="/zhishu-review/assets/index-DhCThcDj.js"></script>
+  <link rel="stylesheet" crossorigin href="/zhishu-review/assets/index-B2UCdZ_N.css">
 </head>
 <body>
-  <header class="topbar"><div class="wrap bar-content">
-    <a class="brand" href="./" aria-label="智枢首页"><span class="mark" aria-hidden="true">智</span><strong>智枢</strong></a>
-    <span class="edition">浏览器评审版</span>
-  </div></header>
-  <main class="wrap">
-    <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">数据分析工作台</h1>
-      <p>从明细中筛出需要的记录，核对数值统计，再导出本次结果。</p>
-    </section>
-    <section class="panel" aria-labelledby="source-title">
-      <div class="panel-header">
-        <div><h2 id="source-title">数据来源</h2><p id="source-name" class="sub"></p></div>
-        <div class="actions">
-          <button id="sample" type="button" class="button secondary">加载示例</button>
-          <label class="button primary import">导入 CSV<input id="import" type="file" accept=".csv,text/csv"></label>
-        </div>
-      </div>
-      <p class="notice" id="notice" role="status">支持 UTF-8 CSV，最多 2 MB、10,000 条记录。文件在当前浏览器内读取。</p>
-      <div class="controls">
-        <label>筛选字段<select id="filter-column"></select></label>
-        <label>包含文字<input id="filter" type="search" placeholder="例如：华东" autocomplete="off"></label>
-        <label>统计字段<select id="metric"></select></label>
-      </div>
-    </section>
-    <dl class="stats" aria-label="当前筛选结果统计">
-      <div><dt>筛选记录</dt><dd id="matched">—</dd></div>
-      <div><dt>有效数值</dt><dd id="numeric">—</dd></div>
-      <div><dt>合计</dt><dd id="sum">—</dd></div>
-      <div><dt>平均值</dt><dd id="mean">—</dd></div>
-    </dl>
-    <section class="panel table-panel" aria-labelledby="table-title">
-      <div class="panel-header">
-        <div><h2 id="table-title">记录明细</h2><p id="rows-label" class="sub" role="status"></p></div>
-        <button type="button" id="export" class="button secondary">导出筛选结果</button>
-      </div>
-      <div class="table-scroll" tabindex="0" aria-label="数据表格，可横向滚动"><table id="table"></table></div>
-      <nav aria-label="记录分页" class="pagination">
-        <button id="previous" class="button secondary" type="button">上一页</button>
-        <span id="page-status">第 1 页</span>
-        <button id="next" class="button secondary" type="button">下一页</button>
-      </nav>
-    </section>
-    <p class="boundary">合计和平均值按筛选后的有效数值计算。当前体验处理本地文件，不连接数据库或 AI 服务。</p>
-  </main>
-  <footer class="wrap foot">基于 <a href="https://github.com/zj-unicom-ai/UniEmployee">UniEmployee</a> · MIT</footer>
+  <div id="app"></div>
 </body>
 </html>

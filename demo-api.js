@@ -136,7 +136,7 @@ function demoApi(url, method, body, state) {
     const conv = state.conversations.find(row => row.conv_id === topic)
     if (!conv) return no(404, '会话不存在。')
     if (resource === 'active-run' && get) return ok({ run: null })
-    if (!resource && get) return ok({ ...conv, files: [] })
+    if (!resource && get) return ok({ ...conv, message_count: conv.count, files: [] })
     if (!resource && method === 'PATCH') {
       if (typeof body.title === 'string') conv.title = str(body.title, 128) || conv.title
       if (typeof body.pinned === 'boolean') conv.pinned = body.pinned
@@ -184,7 +184,7 @@ function demoApi(url, method, body, state) {
   }
 
   if (area === 'automations') {
-    if (!topic && get) return ok(state.automations)
+    if (!topic && get) return ok({ items: state.automations })
     if (resource === 'executions' && get) return ok([])
     const row = catalogItem(state.automations, topic)
     if (topic && !row) return no(404, '自动任务不存在。')
